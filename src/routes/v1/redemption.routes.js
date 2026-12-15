@@ -31,4 +31,11 @@ router.get(
   redemptionController.getMany
 );
 
+// ADMIN: Mengubah status transaksi
+router.put(
+    '/:id_transaksi/status', 
+    roleMiddleware(['admin']), 
+    redemptionController.updateStatus
+);
+
 module.exports = router;
