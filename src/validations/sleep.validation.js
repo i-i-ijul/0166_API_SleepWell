@@ -15,3 +15,18 @@ exports.create = [
     .notEmpty().withMessage('Waktu bangun wajib diisi')
     .isISO8601().withMessage('Format waktu bangun tidak valid')
 ];
+
+exports.update = [
+  body('sleep_date')
+    .optional()
+    .isDate({ format: 'YYYY-MM-DD', strictMode: true })
+    .withMessage('Format tanggal harus YYYY-MM-DD'),
+
+  body('bedtime')
+    .optional()
+    .isISO8601().withMessage('Format waktu tidur tidak valid'),
+
+  body('wake_time')
+    .optional()
+    .isISO8601().withMessage('Format waktu bangun tidak valid')
+];
