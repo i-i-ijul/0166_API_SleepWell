@@ -6,6 +6,6 @@ const authMiddleware = require('../../middlewares/auth.middleware');
 router.use(authMiddleware);
 
 router.get('/:id_tidur', sleepController.getOne);
-
+router.put('/:id_tidur', sleepController.update);
 
 module.exports = router;
