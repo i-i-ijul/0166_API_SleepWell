@@ -71,3 +71,20 @@ exports.update = async (req, res) => {
     });
   }
 };
+
+exports.remove = async (req, res) => {
+  try {
+    const result = await ProductService.delete(req.params.id);
+
+    res.json({
+      success: true,
+      message: 'Produk berhasil dihapus!',
+      ...result
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
