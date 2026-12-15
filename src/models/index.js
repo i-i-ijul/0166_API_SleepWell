@@ -48,5 +48,18 @@ const db = {
   Redemption
 };
 
+// Fungsi koneksi database
+const connectDB = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Database Connected...');
+
+    await sequelize.sync();
+    console.log('Database Synchronized!');
+  } catch (error) {
+    console.error('Connection Error:', error);
+    throw error;
+  }
+};
 
 module.exports = { db, connectDB };
