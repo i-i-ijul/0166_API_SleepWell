@@ -1,0 +1,15 @@
+const express = require('express');
+const router = express.Router();
+
+const productController = require('../../controllers/product.controller');
+const authMiddleware = require('../../middlewares/auth.middleware');
+const roleMiddleware = require('../../middlewares/role.middleware');
+
+router.use(authMiddleware);
+
+// GET: Semua pengguna yang sudah login
+router.get('/', productController.getMany);
+
+
+
+module.exports = router;
