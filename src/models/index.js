@@ -39,3 +39,14 @@ Redemption.belongsTo(Product, {
   as: 'product'
 });
 
+// Mengumpulkan seluruh model
+const db = {
+  sequelize,
+  User,
+  Sleep,
+  Product,
+  Redemption
+};
+
+
+module.exports = { db, connectDB };
