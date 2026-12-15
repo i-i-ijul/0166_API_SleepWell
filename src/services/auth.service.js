@@ -31,3 +31,45 @@ exports.register = async (data) => {
   return userData;
 };
 
+// Login
+exports.login = async (email, password) => {
+  const user = await User.findOne({
+    where: { email: email.trim().toLowerCase() }
+  });
+
+  if (!user) {
+    throw new Error('Email atau password salah!');
+  }
+
+  const isPasswordValid = await bcrypt.compare(
+    password,
+    user.password
+  );
+
+  if (!isPasswordValid) {
+    throw new Error('Email atau password salah!');
+  }
+
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET belum dikonfigurasi!');
+  }
+
+  const token = jwt.sign(
+    {
+      id_user: user.id_user,
+      email: user.email,
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRES_IN || '1d'
+    }
+  );
+
+  const { password: _, ...userData } = user.toJSON();
+
+  return {
+    token,
+    user: userData
+  };
+};
