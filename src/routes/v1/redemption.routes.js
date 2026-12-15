@@ -1,0 +1,21 @@
+const express = require('express');
+const router = express.Router();
+
+const redemptionController = require('../../controllers/redemption.controller');
+const redemptionValidation = require('../../validations/redemption.validation');
+
+const authMiddleware = require('../../middlewares/auth.middleware');
+const roleMiddleware = require('../../middlewares/role.middleware');
+
+router.use(authMiddleware);
+
+// USER: Melakukan penukaran produk
+router.post(
+  '/',
+  roleMiddleware(['user']),
+  redemptionValidation.create,
+  redemptionController.create
+);
+
+
+module.exports = router;
