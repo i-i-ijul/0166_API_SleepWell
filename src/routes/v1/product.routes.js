@@ -13,6 +13,6 @@ router.get('/:id_product', productController.getOne);
 
 // POST, PUT, DELETE: Khusus admin
 router.post('/', roleMiddleware(['admin']), productController.create);
-
+router.put('/:id_product', roleMiddleware(['admin']), productController.update);
 
 module.exports = router;
