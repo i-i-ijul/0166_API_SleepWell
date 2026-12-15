@@ -106,3 +106,56 @@ exports.create = async (id_user, data) => {
     return sleep;
   });
 };
+
+// PUT: memperbarui catatan tidur
+exports.update = async (id_user, id_tidur, data) => {
+  return await sequelize.transaction(async (transaction) => {
+    const sleep = await Sleep.findOne({
+      where: {
+        id_tidur,
+        id_user
+      },
+      transaction
+    });
+
+    if (!sleep) {
+      throw new Error('Catatan tidur tidak ditemukan!');
+    }
+
+    const bedtime = data.bedtime ?? sleep.bedtime;
+    const wake_time = data.wake_time ?? sleep.wake_time;
+
+    const sleepResult = calculateSleep(
+      bedtime,
+      wake_time
+    );
+
+    const previousPoints = sleep.points_earned;
+    const newPoints = sleepResult.points_earned;
+    const pointDifference = newPoints - previousPoints;
+
+    await sleep.update({
+      sleep_date: data.sleep_date ?? sleep.sleep_date,
+      bedtime,
+      wake_time,
+      ...sleepResult
+    }, { transaction });
+
+    if (pointDifference !== 0) {
+      const user = await User.findByPk(id_user, {
+        transaction
+      });
+
+      if (!user) {
+        throw new Error('Pengguna tidak ditemukan!');
+      }
+
+      await user.increment('total_poin', {
+        by: pointDifference,
+        transaction
+      });
+    }
+
+    return sleep;
+  });
+};
