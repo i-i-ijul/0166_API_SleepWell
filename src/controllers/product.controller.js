@@ -52,3 +52,22 @@ exports.create = async (req, res) => {
   }
 };
 
+exports.update = async (req, res) => {
+  try {
+    const data = await ProductService.update(
+      req.params.id,
+      req.body
+    );
+
+    res.json({
+      success: true,
+      message: 'Produk berhasil diperbarui!',
+      data
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
