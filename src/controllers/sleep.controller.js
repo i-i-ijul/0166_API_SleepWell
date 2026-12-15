@@ -17,3 +17,23 @@ exports.getMany = async (req, res) => {
     });
   }
 };
+
+exports.getOne = async (req, res) => {
+  try {
+    const data = await SleepService.getOne(
+      req.user.id_user,
+      req.params.id_tidur
+    );
+
+    res.json({
+      success: true,
+      message: 'Data tidur berhasil diambil!',
+      data
+    });
+  } catch (err) {
+    res.status(404).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
