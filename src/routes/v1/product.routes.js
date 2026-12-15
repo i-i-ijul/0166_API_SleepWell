@@ -9,6 +9,7 @@ router.use(authMiddleware);
 
 // GET: Semua pengguna yang sudah login
 router.get('/', productController.getMany);
+router.get('/:id_product', productController.getOne);
 
 
 
