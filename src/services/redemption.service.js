@@ -63,3 +63,20 @@ exports.create = async (id_user, id_product) => {
     return redemption;
   });
 };
+
+// GET: mengambil riwayat penukaran pengguna
+exports.getHistory = async (id_user) => {
+  const history = await Redemption.findAll({
+    where: { id_user },
+    include: [
+      {
+        model: Product,
+        as: 'product'
+      }
+    ],
+    order: [['id_transaksi', 'DESC']]
+  });
+
+  return history;
+};
+
