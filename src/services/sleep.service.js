@@ -71,3 +71,38 @@ exports.getOne = async (id_user, id_tidur) => {
 
   return sleep;
 };
+
+// POST: membuat catatan tidur
+exports.create = async (id_user, data) => {
+  return await sequelize.transaction(async (transaction) => {
+    const user = await User.findByPk(id_user, {
+      transaction
+    });
+
+    if (!user) {
+      throw new Error('Pengguna tidak ditemukan!');
+    }
+
+    const sleepResult = calculateSleep(
+      data.bedtime,
+      data.wake_time
+    );
+
+    const sleep = await Sleep.create({
+      id_user,
+      sleep_date: data.sleep_date,
+      bedtime: data.bedtime,
+      wake_time: data.wake_time,
+      ...sleepResult
+    }, { transaction });
+
+    if (sleepResult.points_earned > 0) {
+      await user.increment('total_poin', {
+        by: sleepResult.points_earned,
+        transaction
+      });
+    }
+
+    return sleep;
+  });
+};
