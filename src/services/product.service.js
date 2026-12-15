@@ -33,3 +33,22 @@ exports.create = async (data) => {
 
   return product;
 };
+
+// PUT: memperbarui produk
+exports.update = async (id_product, data) => {
+  const product = await Product.findByPk(id_product);
+
+  if (!product) {
+    throw new Error('Produk tidak ditemukan!');
+  }
+
+  await product.update({
+    product_name: data.product_name ?? product.product_name,
+    description: data.description ?? product.description,
+    category: data.category ?? product.category,
+    points_required: data.points_required ?? product.points_required,
+    stock: data.stock ?? product.stock
+  });
+
+  return product;
+};
