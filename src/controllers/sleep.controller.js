@@ -79,3 +79,22 @@ exports.update = async (req, res) => {
   }
 };
 
+exports.remove = async (req, res) => {
+  try {
+    const result = await SleepService.remove(
+      req.params.id_tidur,
+      req.user.id_user
+    );
+
+    res.json({
+      success: true,
+      message: 'Catatan tidur berhasil dihapus!',
+      ...result
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
