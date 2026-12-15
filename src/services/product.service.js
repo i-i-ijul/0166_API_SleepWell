@@ -9,3 +9,14 @@ exports.getMany = async () => {
 
   return products;
 };
+
+// GET: mengambil satu produk berdasarkan ID
+exports.getOne = async (id_product) => {
+  const product = await Product.findByPk(id_product);
+
+  if (!product) {
+    throw new Error('Produk tidak ditemukan!');
+  }
+
+  return product;
+};
