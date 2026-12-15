@@ -80,3 +80,23 @@ exports.getHistory = async (id_user) => {
   return history;
 };
 
+// GET: mengambil seluruh transaksi untuk admin
+exports.getMany = async () => {
+  const redemptions = await Redemption.findAll({
+    include: [
+      {
+        model: User,
+        as: 'user',
+        attributes: ['id_user', 'nama', 'email']
+      },
+      {
+        model: Product,
+        as: 'product'
+      }
+    ],
+    order: [['id_transaksi', 'DESC']]
+  });
+
+  return redemptions;
+};
+
