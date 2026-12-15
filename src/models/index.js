@@ -12,3 +12,18 @@ User.hasMany(Sleep, {
   as: 'sleepLogs'
 });
 
+Sleep.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
+
+// Relasi User dengan Redemption
+User.hasMany(Redemption, {
+  foreignKey: 'id_user',
+  as: 'redemptions'
+});
+
+Redemption.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
