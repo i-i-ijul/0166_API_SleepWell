@@ -55,3 +55,19 @@ exports.getMany = async (id_user) => {
 
   return sleeps;
 };
+
+// GET: mengambil satu catatan tidur
+exports.getOne = async (id_user, id_tidur) => {
+  const sleep = await Sleep.findOne({
+    where: {
+      id_tidur,
+      id_user
+    }
+  });
+
+  if (!sleep) {
+    throw new Error('Catatan tidur tidak ditemukan!');
+  }
+
+  return sleep;
+};
