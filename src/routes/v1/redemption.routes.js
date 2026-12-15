@@ -17,5 +17,11 @@ router.post(
   redemptionController.create
 );
 
+// USER: Melihat riwayat penukaran miliknya sendiri
+router.get(
+  '/history',
+  roleMiddleware(['user']),
+  redemptionController.getHistory
+);
 
 module.exports = router;
