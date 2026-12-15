@@ -100,3 +100,24 @@ exports.getMany = async () => {
   return redemptions;
 };
 
+// PUT: memperbarui status transaksi oleh admin
+exports.updateStatus = async (id_transaksi, status) => {
+  const redemption = await Redemption.findByPk(id_transaksi);
+
+  if (!redemption) {
+    throw new Error('Transaksi penukaran tidak ditemukan!');
+  }
+
+  const allowedStatuses = [
+    'Menunggu Diambil',
+    'Selesai'
+  ];
+
+  if (!allowedStatuses.includes(status)) {
+    throw new Error('Status transaksi tidak valid!');
+  }
+
+  await redemption.update({ status });
+
+  return redemption;
+};
