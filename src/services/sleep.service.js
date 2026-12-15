@@ -45,3 +45,13 @@ const calculateSleep = (bedtime, wake_time) => {
     points_earned
   };
 };
+
+// GET: mengambil seluruh catatan tidur pengguna
+exports.getMany = async (id_user) => {
+  const sleeps = await Sleep.findAll({
+    where: { id_user },
+    order: [['sleep_date', 'DESC']]
+  });
+
+  return sleeps;
+};
