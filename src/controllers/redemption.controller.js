@@ -20,3 +20,22 @@ exports.create = async (req, res) => {
     });
   }
 };
+
+exports.getHistory = async (req, res) => {
+  try {
+    const data = await RedemptionService.getHistory(
+      req.user.id_user
+    );
+
+    res.json({
+      success: true,
+      message: 'Riwayat penukaran berhasil diambil!',
+      data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
