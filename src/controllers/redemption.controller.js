@@ -5,7 +5,7 @@ exports.create = async (req, res) => {
   try {
     const data = await RedemptionService.create(
       req.user.id_user,
-      req.body
+      req.body.id_product
     );
 
     res.status(201).json({
@@ -42,7 +42,7 @@ exports.getHistory = async (req, res) => {
 
 exports.getMany = async (req, res) => {
   try {
-    const data = await RedemptionService.getAll();
+    const data = await RedemptionService.getMany();
 
     res.json({
       success: true,
@@ -51,6 +51,26 @@ exports.getMany = async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
+
+exports.updateStatus = async (req, res) => {
+  try {
+    const data = await RedemptionService.updateStatus(
+      req.params.id_transaksi,
+      req.body.status
+    );
+
+    res.json({
+      success: true,
+      message: 'Status transaksi berhasil diperbarui!',
+      data
+    });
+  } catch (err) {
+    res.status(400).json({
       success: false,
       message: err.message
     });
