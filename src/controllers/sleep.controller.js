@@ -37,3 +37,23 @@ exports.getOne = async (req, res) => {
     });
   }
 };
+
+exports.create = async (req, res) => {
+  try {
+    const data = await SleepService.create(
+      req.body,
+      req.user.id_user
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Catatan tidur berhasil ditambahkan!',
+      data
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
