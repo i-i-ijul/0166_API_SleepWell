@@ -11,6 +11,8 @@ router.use(authMiddleware);
 router.get('/', productController.getMany);
 router.get('/:id_product', productController.getOne);
 
+// POST, PUT, DELETE: Khusus admin
+router.post('/', roleMiddleware(['admin']), productController.create);
 
 
 module.exports = router;
