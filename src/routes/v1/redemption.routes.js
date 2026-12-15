@@ -24,4 +24,11 @@ router.get(
   redemptionController.getHistory
 );
 
+// ADMIN: Melihat seluruh transaksi penukaran
+router.get(
+  '/',
+  roleMiddleware(['admin']),
+  redemptionController.getMany
+);
+
 module.exports = router;
