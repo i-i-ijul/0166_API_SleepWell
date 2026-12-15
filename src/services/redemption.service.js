@@ -1,0 +1,65 @@
+
+const Redemption = require('../models/redemption.model');
+const User = require('../models/user.model');
+const Product = require('../models/product.model');
+const sequelize = require('../config/database');
+
+// POST: melakukan penukaran produk
+exports.create = async (id_user, id_product) => {
+  return await sequelize.transaction(async (transaction) => {
+
+    // Mengunci data pengguna selama transaksi
+    const user = await User.findByPk(id_user, {
+      transaction,
+      lock: transaction.LOCK.UPDATE
+    });
+
+    if (!user) {
+      throw new Error('Pengguna tidak ditemukan!');
+    }
+
+    // Mengunci data produk selama transaksi
+    const product = await Product.findByPk(id_product, {
+      transaction,
+      lock: transaction.LOCK.UPDATE
+    });
+
+    if (!product) {
+      throw new Error('Produk tidak ditemukan!');
+    }
+
+    // Memeriksa stok produk
+    if (product.stock <= 0) {
+      throw new Error('Stok produk habis!');
+    }
+
+    // Memeriksa kecukupan poin pengguna
+    if (user.total_poin < product.points_required) {
+      throw new Error('Poin kamu tidak mencukupi!');
+    }
+
+    const points_spent = product.points_required;
+
+    // Mengurangi saldo poin pengguna
+    await user.decrement('total_poin', {
+      by: points_spent,
+      transaction
+    });
+
+    // Mengurangi stok produk
+    await product.decrement('stock', {
+      by: 1,
+      transaction
+    });
+
+    // Membuat catatan transaksi
+    const redemption = await Redemption.create({
+      id_user,
+      id_product,
+      status: 'Menunggu Diambil',
+      points_spent
+    }, { transaction });
+
+    return redemption;
+  });
+};
