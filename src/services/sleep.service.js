@@ -159,3 +159,41 @@ exports.update = async (id_user, id_tidur, data) => {
     return sleep;
   });
 };
+
+// DELETE: menghapus catatan tidur
+exports.remove = async (id_user, id_tidur) => {
+  return await sequelize.transaction(async (transaction) => {
+    const sleep = await Sleep.findOne({
+      where: {
+        id_tidur,
+        id_user
+      },
+      transaction
+    });
+
+    if (!sleep) {
+      throw new Error('Catatan tidur tidak ditemukan!');
+    }
+
+    const points = sleep.points_earned;
+
+    if (points > 0) {
+      const user = await User.findByPk(id_user, {
+        transaction
+      });
+
+      if (!user) {
+        throw new Error('Pengguna tidak ditemukan!');
+      }
+
+      await user.decrement('total_poin', {
+        by: points,
+        transaction
+      });
+    }
+
+    await sleep.destroy({ transaction });
+
+    return { message: 'Catatan tidur berhasil dihapus!' };
+  });
+};
