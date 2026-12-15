@@ -20,3 +20,16 @@ exports.getOne = async (id_product) => {
 
   return product;
 };
+
+// POST: menambahkan produk baru
+exports.create = async (data) => {
+  const product = await Product.create({
+    product_name: data.product_name,
+    description: data.description,
+    category: data.category,
+    points_required: data.points_required,
+    stock: data.stock
+  });
+
+  return product;
+};
