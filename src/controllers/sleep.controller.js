@@ -57,3 +57,25 @@ exports.create = async (req, res) => {
     });
   }
 };
+
+exports.update = async (req, res) => {
+  try {
+    const data = await SleepService.update(
+      req.params.id_tidur,
+      req.body,
+      req.user.id_user
+    );
+
+    res.json({
+      success: true,
+      message: 'Catatan tidur berhasil diperbarui!',
+      data
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
+
