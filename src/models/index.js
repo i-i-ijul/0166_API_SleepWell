@@ -27,3 +27,15 @@ Redemption.belongsTo(User, {
   foreignKey: 'id_user',
   as: 'user'
 });
+
+// Relasi Product dengan Redemption
+Product.hasMany(Redemption, {
+  foreignKey: 'id_product',
+  as: 'redemptions'
+});
+
+Redemption.belongsTo(Product, {
+  foreignKey: 'id_product',
+  as: 'product'
+});
+
