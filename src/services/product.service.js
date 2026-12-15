@@ -52,3 +52,18 @@ exports.update = async (id_product, data) => {
 
   return product;
 };
+
+// DELETE: menghapus produk
+exports.remove = async (id_product) => {
+  const product = await Product.findByPk(id_product);
+
+  if (!product) {
+    throw new Error('Produk tidak ditemukan!');
+  }
+
+  await product.destroy();
+
+  return {
+    message: 'Produk berhasil dihapus!'
+  };
+};
