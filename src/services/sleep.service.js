@@ -1,0 +1,47 @@
+
+const Sleep = require('../models/sleep.model');
+const User = require('../models/user.model');
+const sequelize = require('../config/database');
+
+// Helper: menghitung durasi dan menentukan kategori tidur
+const calculateSleep = (bedtime, wake_time) => {
+  const start = new Date(bedtime);
+  const end = new Date(wake_time);
+
+  if (
+    Number.isNaN(start.getTime()) ||
+    Number.isNaN(end.getTime())
+  ) {
+    throw new Error('Format waktu tidur tidak valid!');
+  }
+
+  if (end <= start) {
+    throw new Error('Waktu bangun harus setelah waktu tidur!');
+  }
+
+  const duration_minutes = Math.floor(
+    (end.getTime() - start.getTime()) / 60000
+  );
+
+  let sleep_category;
+  let points_earned = 0;
+  let is_warning = false;
+
+  if (duration_minutes < 420) {
+    sleep_category = 'Kurang';
+    is_warning = true;
+  } else if (duration_minutes <= 540) {
+    sleep_category = 'Ideal';
+    points_earned = 20;
+  } else {
+    sleep_category = 'Berlebih';
+    is_warning = true;
+  }
+
+  return {
+    duration_minutes,
+    sleep_category,
+    is_warning,
+    points_earned
+  };
+};
