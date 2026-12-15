@@ -8,3 +8,13 @@ exports.register = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
+
+exports.login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const result = await AuthService.login(email, password);
+    res.status(200).json({ message: 'Login Berhasil', ...result });
+  } catch (error) {
+    res.status(401).json({ message: error.message });
+  }
+};
