@@ -2,17 +2,6 @@
 
 Backend REST API untuk aplikasi **SleepWell**, dibangun menggunakan Node.js, Express.js, Sequelize ORM, dan PostgreSQL. API ini menangani autentikasi pengguna, pencatatan tidur, laporan tidur mingguan, katalog produk, serta transaksi penukaran poin.
 
-## Teknologi yang Digunakan
-
-- **Node.js** dan **Express.js** — runtime dan framework REST API.
-- **Sequelize ORM** — pemetaan model dan pengelolaan relasi database.
-- **PostgreSQL** — sistem basis data.
-- **JSON Web Token (JWT)** — autentikasi berbasis token.
-- **bcryptjs** — hashing password.
-- **express-validator** — validasi request.
-- **dotenv** — konfigurasi environment variables.
-- **pg** dan **pg-hstore** — konektivitas PostgreSQL.
-
 ## Struktur Project
 
 ```text
@@ -64,10 +53,7 @@ Backend REST API untuk aplikasi **SleepWell**, dibangun menggunakan Node.js, Exp
 
 Linimasa berikut disusun berdasarkan tanggal commit pada branch `main`. Setiap minggu mengikuti kalender penuh, yaitu Senin sampai Minggu. Waktu commit GitHub ditampilkan dalam UTC; pengelompokan tanggal mengikuti kalender Indonesia (WIB).
 
-### 📅 Minggu 1 (14 Desember 2026 - 20 Desember 2026)
-
-Aktivitas pengembangan backend dimulai pada 15 Desember 2026. Pada minggu ini dilakukan pembangunan fondasi backend, database, model, relasi, middleware, service, controller, dan endpoint utama API.
-
+### 📅 Minggu 1 (15 Desember 2026)
 - **Inisialisasi project dan konfigurasi database:**
   - (d282854): Membuat initial commit project backend.
   - (566448b): Mengintegrasikan Sequelize dengan konfigurasi database melalui environment variables.
@@ -117,9 +103,6 @@ Aktivitas pengembangan backend dimulai pada 15 Desember 2026. Pada minggu ini di
   - (fb1c0bd, 26f3d67, 0d689da, bab246b): Melengkapi proses register dan login pada service/controller autentikasi.
 
 ### 📅 Minggu 2 (21 Desember 2026 - 27 Desember 2026)
-
-Pada minggu ini dilakukan pengujian, penyempurnaan proses transaksi dan pencatatan tidur, penyesuaian konfigurasi database untuk deployment, serta penambahan endpoint profil pengguna.
-
 - **Pengujian dan penyempurnaan API:**
   - (c76ec59): Melakukan pengujian awal pada API.
   - (efa2f2e, 542d8da, bd47c04, fe17ebc, 4e026f3): Memperbaiki beberapa method, parameter, dan kesalahan implementasi agar endpoint berjalan sesuai kebutuhan.
@@ -142,39 +125,3 @@ Pada minggu ini dilakukan pengujian, penyempurnaan proses transaksi dan pencatat
   - (d26d373): Menambahkan proses pengambilan data profil pengguna yang sedang login melalui endpoint getMe.
   - (02b431b): Mendaftarkan endpoint getMe pada route autentikasi.
   - (721801b): Mendeklarasikan endpoint getMe pada controller agar data profil pengguna dapat diakses melalui API.
-
-## Menjalankan Project
-
-1. Clone repository:
-   ```bash
-   git clone https://github.com/i-i-ijul/0166_API_SleepWell.git
-   cd 0166_API_SleepWell
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Buat file `.env` dan sesuaikan konfigurasi database serta JWT dengan lingkungan masing-masing. Jangan commit kredensial atau secret ke repository.
-
-4. Jalankan server dalam mode development:
-   ```bash
-   npm run dev
-   ```
-
-   Atau jalankan mode biasa:
-   ```bash
-   npm start
-   ```
-
-5. Periksa koneksi server dan database melalui endpoint:
-   ```
-   GET /health
-   ```
-
-Base path API: `/api/v1`.
-
----
-
-Repository: [0166_API_SleepWell](https://github.com/i-i-ijul/0166_API_SleepWell)
