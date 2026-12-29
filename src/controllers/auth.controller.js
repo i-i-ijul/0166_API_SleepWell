@@ -59,11 +59,14 @@ exports.getMe = async (req, res) => {
     const user = await AuthService.getMe(req.user.id_user);
 
     res.status(200).json({
+      success: true,
       message: 'Data pengguna berhasil diambil',
-      user
+      data: user
     });
+
   } catch (error) {
     res.status(404).json({
+      success: false,
       message: error.message
     });
   }
