@@ -1,11 +1,17 @@
+require('dotenv').config();
+
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./src/config/swagger');
 const { connectDB, db } = require('./src/models');
 const routes = require('./src/routes/v1');
-require('dotenv').config();
 
 const app = express();
 
 app.use(express.json());
+
+// Swagger UI - dipasang sebelum middleware database agar dokumentasi tetap dapat dibuka
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 let dbConnectionPromise = null;
 
@@ -69,6 +75,7 @@ if (require.main === module) {
 
       app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
+        console.log(`Swagger UI: http://localhost:${PORT}/api-docs`);
       });
     })
     .catch((error) => {
