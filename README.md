@@ -125,3 +125,26 @@ Linimasa berikut disusun berdasarkan tanggal commit pada branch `main`. Setiap m
   - (d26d373): Menambahkan proses pengambilan data profil pengguna yang sedang login melalui endpoint getMe.
   - (02b431b): Mendaftarkan endpoint getMe pada route autentikasi.
   - (721801b): Mendeklarasikan endpoint getMe pada controller agar data profil pengguna dapat diakses melalui API.
+
+
+### 📅 Minggu 3 (28 Desember 2026 - 3 Januari 2027)
+*Progress dicatat sampai 29 Desember 2026.*
+
+- **Penyempurnaan autentikasi dan pengelolaan sesi:**
+  - (633e7dd): Menambahkan konfigurasi/penyiapan akun admin agar admin dapat melakukan login tanpa membuka registrasi admin melalui endpoint publik.
+  - (9ef8236): Mengimplementasikan Access Token dan Refresh Token, termasuk pembuatan Refresh Token acak, penyimpanan hash token pada tabel `refresh_tokens`, masa berlaku, serta mekanisme rotasi dan validasi token.
+  - (9ef8236): Menambahkan model `RefreshToken`, relasi dengan User, endpoint `POST /refresh`, dan proses penerbitan token baru.
+  - (4e59b28): Menambahkan service, controller, dan endpoint `POST /logout` untuk mencabut Refresh Token aktif milik pengguna.
+  - (abc6bc2): Melakukan penyesuaian kecil pada response endpoint profil pengguna (`GET /me`).
+
+- **Dokumentasi API menggunakan Swagger/OpenAPI:**
+  - (4d72adf): Menambahkan spesifikasi OpenAPI 3.0.3 melalui konfigurasi Swagger, mencakup dokumentasi endpoint dan skema request/response.
+  - (2d6dc02): Menambahkan dependency Swagger untuk penyusunan dokumentasi API.
+  - (5092e7c): Mengintegrasikan Swagger UI ke aplikasi backend agar dokumentasi API dapat diakses melalui antarmuka interaktif.
+  - (193274f): Mengatur server produksi Vercel sebagai server default pada dokumentasi Swagger.
+  - (0b638bb): Menyinkronkan dependency Swagger agar integrasi UI berjalan konsisten.
+
+- **Penyempurnaan endpoint dan stabilisasi:**
+  - (4e59b28): Melindungi endpoint logout menggunakan middleware autentikasi JWT.
+  - (abc6bc2): Memperbaiki kesalahan kecil pada implementasi controller.
+
