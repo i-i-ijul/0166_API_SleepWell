@@ -178,3 +178,22 @@ exports.getMe = async (id_user) => {
 
   return user;
 };
+
+// Logout
+exports.logout = async (id_user) => {
+  const [revokedCount] = await RefreshToken.update(
+    {
+      revoked_at: new Date()
+    },
+    {
+      where: {
+        id_user,
+        revoked_at: null
+      }
+    }
+  );
+
+  return {
+    revokedCount
+  };
+};

@@ -68,3 +68,18 @@ exports.getMe = async (req, res) => {
     });
   }
 };
+
+// Logout
+exports.logout = async (req, res) => {
+  try {
+    await AuthService.logout(req.user.id_user);
+
+    res.status(200).json({
+      message: 'Logout Berhasil'
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
+};
