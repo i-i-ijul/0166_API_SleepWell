@@ -5,6 +5,7 @@ const User = require('./user.model');
 const Sleep = require('./sleep.model');
 const Product = require('./product.model');
 const Redemption = require('./redemption.model');
+const RefreshToken = require('./refreshToken.model');
 
 // Relasi User dengan Sleep
 User.hasMany(Sleep, {
@@ -45,7 +46,8 @@ const db = {
   User,
   Sleep,
   Product,
-  Redemption
+  Redemption,
+  RefreshToken
 };
 
 // Fungsi koneksi database
@@ -61,5 +63,15 @@ const connectDB = async () => {
     throw error;
   }
 };
+
+User.hasMany(RefreshToken, {
+  foreignKey: 'id_user',
+  as: 'refreshTokens'
+});
+
+RefreshToken.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
 
 module.exports = { db, connectDB };
